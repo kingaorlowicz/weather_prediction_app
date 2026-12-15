@@ -1,0 +1,50 @@
+[
+  {
+    "file": "01_bezchmurne_niebo.jpg",
+    "title_pl": "Bezchmurne błękitne niebo (NREL)",
+    "date_mst": "2025-11-14 12:08:00",
+    "ground_truth_rain_3h": 0,
+    "precip_sum_3h_mm": 0.0,
+    "clear_sky_index": 1.003
+  },
+  {
+    "file": "02_chmury_pogodne.jpg",
+    "title_pl": "Chmury kłębiaste bez opadów",
+    "date_mst": "2025-11-14 07:55:00",
+    "ground_truth_rain_3h": 0,
+    "precip_sum_3h_mm": 0.0,
+    "clear_sky_index": 0.706
+  },
+  {
+    "file": "03_zachmurzenie_bezdeszczowe.jpg",
+    "title_pl": "Zachmurzenie warstwowe (brak opadów)",
+    "date_mst": "2026-03-27 07:34:00",
+    "ground_truth_rain_3h": 0,
+    "precip_sum_3h_mm": 0.0,
+    "clear_sky_index": 0.191
+  },
+  {
+    "file": "04_nadchodzacy_deszcz_3h.jpg",
+    "title_pl": "Nadciągający front opadowy (deszcz < 3h)",
+    "date_mst": "2026-04-01 15:04:00",
+    "ground_truth_rain_3h": 1,
+    "precip_sum_3h_mm": 0.008,
+    "clear_sky_index": 0.114
+  },
+  {
+    "file": "05_chmury_przedburzowe.jpg",
+    "title_pl": "Gęstniejące chmury przed opadem (< 3h)",
+    "date_mst": "2026-04-01 15:16:00",
+    "ground_truth_rain_3h": 1,
+    "precip_sum_3h_mm": 0.008,
+    "clear_sky_index": 0.063
+  },
+  {
+    "file": "06_nimbostratus_opadowy.jpg",
+    "title_pl": "Ciemne chmury Nimbostratus (opady)",
+    "date_mst": "2026-04-27 07:34:00",
+    "ground_truth_rain_3h": 1,
+    "precip_sum_3h_mm": 0.508,
+    "clear_sky_index": 0.132
+  }
+]

@@ -1,0 +1,115 @@
+{
+  "dataset": "knl2366/NREL_Sky_Imagery (Hammond & Korgel, 2026)",
+  "total_images": 958,
+  "distinct_days": 35,
+  "splits": {
+    "train": {
+      "total": 588,
+      "rain_3h_pos": 244,
+      "rain_3h_neg": 344,
+      "days": 23
+    },
+    "val": {
+      "total": 160,
+      "rain_3h_pos": 70,
+      "rain_3h_neg": 90,
+      "days": 6
+    },
+    "test": {
+      "total": 210,
+      "rain_3h_pos": 130,
+      "rain_3h_neg": 80,
+      "days": 6
+    }
+  },
+  "cloud_vs_clear_sky_index_corr": -0.7495,
+  "thick_cloud_vs_clear_sky_index_corr": -0.6903,
+  "deployed_model": "Hybrydowy Ensemble (CNN + Chmury)",
+  "decision_threshold": 0.335,
+  "models_comparison": {
+    "Fizyczne cechy chmur (LogReg)": {
+      "threshold": 0.455,
+      "val": {
+        "roc_auc": 0.6279,
+        "pr_auc": 0.5817,
+        "accuracy": 0.5938,
+        "f1": 0.5578,
+        "precision": 0.5325,
+        "recall": 0.5857,
+        "brier_score": 0.281
+      },
+      "test": {
+        "roc_auc": 0.8065,
+        "pr_auc": 0.8275,
+        "accuracy": 0.8095,
+        "f1": 0.8601,
+        "precision": 0.7885,
+        "recall": 0.9462,
+        "brier_score": 0.1498
+      }
+    },
+    "Tylko CNN MobileNetV3": {
+      "threshold": 0.32,
+      "val": {
+        "roc_auc": 0.7044,
+        "pr_auc": 0.6511,
+        "accuracy": 0.6625,
+        "f1": 0.625,
+        "precision": 0.6081,
+        "recall": 0.6429,
+        "brier_score": 0.2486
+      },
+      "test": {
+        "roc_auc": 0.8392,
+        "pr_auc": 0.9075,
+        "accuracy": 0.7429,
+        "f1": 0.784,
+        "precision": 0.8167,
+        "recall": 0.7538,
+        "brier_score": 0.194
+      }
+    },
+    "Hybrydowy Gradient Boosting": {
+      "threshold": 0.32,
+      "val": {
+        "roc_auc": 0.7357,
+        "pr_auc": 0.6372,
+        "accuracy": 0.5875,
+        "f1": 0.4407,
+        "precision": 0.5417,
+        "recall": 0.3714,
+        "brier_score": 0.3028
+      },
+      "test": {
+        "roc_auc": 0.8687,
+        "pr_auc": 0.9205,
+        "accuracy": 0.7524,
+        "f1": 0.7719,
+        "precision": 0.898,
+        "recall": 0.6769,
+        "brier_score": 0.1944
+      }
+    },
+    "Hybrydowy Ensemble (CNN + Chmury)": {
+      "threshold": 0.335,
+      "val": {
+        "roc_auc": 0.7084,
+        "pr_auc": 0.5642,
+        "accuracy": 0.6813,
+        "f1": 0.6383,
+        "precision": 0.6338,
+        "recall": 0.6429,
+        "brier_score": 0.2475
+      },
+      "test": {
+        "roc_auc": 0.8851,
+        "pr_auc": 0.9223,
+        "accuracy": 0.819,
+        "f1": 0.855,
+        "precision": 0.8485,
+        "recall": 0.8615,
+        "brier_score": 0.1514
+      }
+    }
+  }
+}
