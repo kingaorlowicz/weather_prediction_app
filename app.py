@@ -20,7 +20,6 @@ REPORTS_DIR = Path("reports")
 
 st.set_page_config(
     page_title="SkyRain AI — Predykcja Deszczu 3h",
-    page_icon="🌦️",
     layout="centered",
     initial_sidebar_state="collapsed",
 )
@@ -205,7 +204,6 @@ def load_training_metrics() -> dict | None:
 def render_prediction(res: WeatherPredictionResult, ground_truth: dict | None = None):
     ca = res.cloud_analysis
     verdict_cls = "pred-card-rain" if res.will_rain_3h else "pred-card-dry"
-    verdict_icon = "🌧️" if res.will_rain_3h else "☀️"
     verdict_text = "PROGNOZA (3h): BĘDZIE PADAĆ" if res.will_rain_3h else "PROGNOZA (3h): BRAK DESZCZU"
     verdict_color = "#fda4af" if res.will_rain_3h else "#6ee7b7"
 
@@ -216,7 +214,10 @@ def render_prediction(res: WeatherPredictionResult, ground_truth: dict | None = 
                 {res.risk_level_pl.upper()} • HORYZONT 3 GODZIN
             </div>
             <div class="pred-verdict" style="color:#f8fafc;">
-                {verdict_icon} {verdict_text}
+                {verdict_text}
+            </div>
+            <div style="font-size:1.05rem; font-weight:700; color:{verdict_color}; margin-top:0.2rem;">
+                Prawdopodobieństwo deszczu (za 3h): {res.rain_probability_pct:.1f}%
             </div>
             <div class="pred-summary">{res.summary_pl}</div>
         </div>
@@ -229,7 +230,7 @@ def render_prediction(res: WeatherPredictionResult, ground_truth: dict | None = 
         f"""
         <div class="metric-grid">
             <div class="metric-box">
-                <div class="metric-label">Szansa deszczu (za 3h)</div>
+                <div class="metric-label">Prawdopodobieństwo deszczu (3h)</div>
                 <div class="metric-val">{res.rain_probability_pct:.1f}%</div>
                 <div class="bar-wrap">
                     <div class="bar-fill-rain" style="width: {min(100.0, res.rain_probability_pct):.1f}%;"></div>
@@ -267,7 +268,7 @@ def render_prediction(res: WeatherPredictionResult, ground_truth: dict | None = 
                 </span>
             </div>
             <div style="font-size:1.08rem; font-weight:700; color:#f8fafc; margin:0.3rem 0 0.2rem 0;">
-                ☁️ {ca.cloud_type_pl}
+                {ca.cloud_type_pl}
             </div>
             <div style="font-size:0.88rem; color:#cbd5e1; line-height:1.4;">
                 {ca.cloud_description_pl}
@@ -308,7 +309,7 @@ def render_prediction(res: WeatherPredictionResult, ground_truth: dict | None = 
 
 def render_academic_section():
     metrics_data = load_training_metrics()
-    with st.expander("📊 O modelu, zbiorze NREL_Sky_Imagery i wynikach ewaluacji (projekt SIWSI)"):
+    with st.expander("O modelu, zbiorze NREL_Sky_Imagery i wynikach ewaluacji (projekt SIWSI)"):
         st.markdown(
             """
             **Źródło danych:**
@@ -357,8 +358,8 @@ def main():
     st.markdown(
         """
         <div class="hero-card">
-            <div class="hero-badge">📱 MOBILE WEB AI • NREL SKY IMAGERY (2026)</div>
-            <h1 class="hero-title">🌦️ SkyRain AI — Pogoda ze zdjęcia nieba</h1>
+            <div class="hero-badge">MOBILE WEB AI • NREL SKY IMAGERY (2026)</div>
+            <h1 class="hero-title">SkyRain AI — Pogoda ze zdjęcia nieba</h1>
             <p class="hero-sub">
                 Zrób zdjęcie nieba telefonem lub wgraj obraz z galerii, aby obliczyć
                 <b>% pokrycia nieba chmurami</b>, rozpoznać typ zachmurzenia i przewidzieć
@@ -376,7 +377,7 @@ def main():
     predictor = load_predictor()
 
     tab_gallery, tab_camera, tab_demo = st.tabs(
-        ["🖼️ Wgraj z galerii", "📷 Zrób zdjęcie", "🧪 Przykłady NREL"]
+        ["Wgraj z galerii", "Zrób zdjęcie", "Przykłady NREL"]
     )
 
     selected_image: Image.Image | None = None
@@ -408,7 +409,7 @@ def main():
             st.caption("Wybierz rzeczywiste zdjęcie testowe ze zbioru **Hammond & Korgel (2026) NREL_Sky_Imagery**:")
             options = {item["title_pl"]: item for item in manifest}
             choice_label = st.selectbox("Scenariusz pogodowy (zbiór testowy/walidacyjny):", list(options.keys()))
-            run_demo = st.button("🔍 Analizuj wybrane zdjęcie NREL", use_container_width=True, type="primary")
+            run_demo = st.button("Analizuj wybrane zdjęcie NREL", use_container_width=True, type="primary")
             if run_demo or (selected_image is None and st.session_state.get("auto_demo_shown") is None):
                 st.session_state["auto_demo_shown"] = True
                 chosen = options[choice_label]

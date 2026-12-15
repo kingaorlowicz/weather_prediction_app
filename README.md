@@ -1,4 +1,4 @@
-# SkyRain AI — Predykcja opadów deszczu (3h) i analiza zachmurzenia ze zdjęcia nieba
+# SkyRain AI - Predykcja opadów deszczu (3h) i analiza zachmurzenia ze zdjęcia nieba
 
 Mobilna aplikacja webowa w **Streamlit** przygotowana w ramach projektu akademickiego na przemiot Sztuczna Inteligencja w Systemach Informatycznych na AGH. Na podstawie pojedynczego zdjęcia nieba (zrobionego aparatem telefonu lub wgranego z galerii) aplikacja:
 1. Rozpoznaje chmury i segmentuje niebo: oblicza procentowe pokrycie nieba chmurami, udział chmur optycznie gęstych/ciemnych oraz klasyfikuje dominujący typ zachmurzenia (np. *Bezchmurnie*, *Cumulus / Cirrus*, *Altocumulus / Stratocumulus*, *Stratus / Nimbostratus*).
